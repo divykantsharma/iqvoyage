@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IQ Voyage - Mentorship for CAT & OMET</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #1a2235;
+    --navy-d:  #111827;
+    --navy-l:  #243050;
+    --blue:    #4db8e8;
+    --blue-l:  #7dd3f5;
+    --gold:    #c9a84c;
+    --gold-l:  #e2c97e;
+    --white:   #f0f6ff;
+    --muted:   #7a90b0;
+    --border:  rgba(77,184,232,0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy-d);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* subtle star/dot background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 15% 25%, rgba(77,184,232,0.35) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 10%, rgba(201,168,76,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 55%, rgba(77,184,232,0.25) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 75%, rgba(255,255,255,0.15) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 80%, rgba(201,168,76,0.2) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-headline {
+    text-align: center;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .hero-headline-main {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-headline-sub {
+    font-size: 1.1rem;
+    color: var(--gold-l);
+    font-style: italic;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(17,24,39,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .nav-logo-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy-l), var(--navy));
+    border: 1.5px solid var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .nav-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-title span { color: var(--blue); }
+
+  .nav-tag {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: none;
+  }
+
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.25rem;
+    background: var(--blue);
+    color: var(--navy-d);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-cta:hover { background: var(--blue-l); }
+
+  .nav-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.25rem;
+    background: transparent;
+    color: var(--blue-l);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-radius: 4px;
+    border: 1px solid rgba(77,184,232,0.4);
+    transition: background 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-btn-outline:hover {
+    background: rgba(77,184,232,0.1);
+    border-color: var(--blue);
+  }
+
+  /* Hamburger for mobile */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+
+  .nav-hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--blue-l);
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  .nav-mobile-menu {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: rgba(17,24,39,0.97);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    flex-direction: column;
+    gap: 0.75rem;
+    z-index: 99;
+  }
+
+  .nav-mobile-menu.open { display: flex; }
+
+  .nav-mobile-menu a {
+    width: 100%;
+    text-align: center;
+    padding: 0.65rem 1rem;
+    border-radius: 6px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: calc(100vh - 68px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 3rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* LEFT SIDE */
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0;
+  }
+
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(77,184,232,0.1);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue-l);
+    margin-bottom: 1.5rem;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .brand-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 6px var(--blue);
+  }
+
+  .hero-logo-wrap {
+    position: relative;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-logo-wrap img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border);
+    box-shadow: 0 0 40px rgba(77,184,232,0.2), 0 0 0 8px rgba(77,184,232,0.06);
+  }
+
+  /* Photo placeholder shown when no real photo */
+  .photo-placeholder {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy-l), #1e3a5f);
+    border: 2px solid var(--border);
+    box-shadow: 0 0 40px rgba(77,184,232,0.2), 0 0 0 8px rgba(77,184,232,0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .photo-placeholder:hover { border-color: var(--blue); }
+
+  .photo-placeholder .icon { font-size: 2.5rem; opacity: 0.5; }
+
+  #photoInput { display: none; }
+
+  .mentor-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.3rem;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+
+  .mentor-role {
+    font-size: 0.8rem;
+    color: var(--gold-l);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+
+  .tagline {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    animation: fadeUp 0.8s 0.45s ease both;
+    margin-bottom: 0.75rem;
+  }
+
+  .tagline .highlight { color: var(--blue); }
+  .tagline .gold { color: var(--gold-l); }
+
+  .tagline-sub {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 380px;
+    margin: 0 auto 2rem;
+    animation: fadeUp 0.8s 0.55s ease both;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    animation: fadeUp 0.8s 0.65s ease both;
+  }
+
+  .pill {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--blue-l);
+    background: rgba(77,184,232,0.06);
+    letter-spacing: 0.05em;
+  }
+
+  /* RIGHT SIDE — FORM */
+  .hero-right {
+    animation: fadeLeft 0.9s 0.3s ease both;
+  }
+
+  .form-card {
+    background: rgba(26,34,53,0.75);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+  }
+
+  .form-header {
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .form-header h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.4rem;
+  }
+
+  .form-header p {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .form-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin-bottom: 2rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(17,24,39,0.6);
+    border: 1px solid rgba(77,184,232,0.2);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .form-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234db8e8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+    cursor: pointer;
+  }
+
+  .form-group select option {
+    background: var(--navy-d);
+    color: var(--white);
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(77,184,232,0.12);
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(122,144,176,0.6); }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 0.9rem;
+    background: linear-gradient(135deg, var(--blue), #2196c4);
+    border: none;
+    border-radius: 8px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--navy-d);
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-submit:active { transform: translateY(0); }
+
+  .form-note {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+
+  /* SUCCESS STATE */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .success-msg .check {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: rgba(77,184,232,0.15);
+    border: 2px solid var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 auto 1rem;
+  }
+
+  .success-msg h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    color: var(--blue-l);
+    margin-bottom: 0.5rem;
+  }
+
+  .success-msg p {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* ── SECTION 2 — WHY ── */
+  .why-section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 3rem;
+    border-top: 1px solid var(--border);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-l);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 3rem;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .why-card {
+    background: rgba(26,34,53,0.6);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .why-card:hover {
+    border-color: rgba(77,184,232,0.4);
+    transform: translateY(-3px);
+  }
+
+  .why-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .why-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--blue-l);
+    margin-bottom: 0.6rem;
+  }
+
+  .why-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── PRICING SECTION ── */
+  .pricing-section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 3rem;
+    border-top: 1px solid var(--border);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 420px));
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  .price-card {
+    position: relative;
+    background: rgba(26,34,53,0.75);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: transform 0.25s, border-color 0.25s;
+  }
+
+  .price-card:hover { transform: translateY(-5px); border-color: rgba(77,184,232,0.4); }
+
+  .price-card--popular {
+    border-color: var(--gold);
+    box-shadow: 0 0 40px rgba(201,168,76,0.25), 0 0 0 1px rgba(201,168,76,0.15);
+  }
+
+  .price-card--popular:hover { border-color: var(--gold-l); }
+
+  .popular-tag {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--gold), var(--gold-l));
+    color: var(--navy-d);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 1rem;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .price-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue-l);
+    background: rgba(77,184,232,0.1);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.25rem 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .price-badge--gold {
+    color: var(--gold-l);
+    background: rgba(201,168,76,0.1);
+    border-color: rgba(201,168,76,0.25);
+  }
+
+  .price-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+  .price-amount {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--blue-l);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .price-amount.gold { color: var(--gold-l); }
+
+  .price-sessions {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.25rem;
+  }
+
+  .price-per {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .price-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .price-features li {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .price-btn {
+    display: block;
+    padding: 0.75rem 1.5rem;
+    background: var(--blue);
+    color: var(--navy-d);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.2s, transform 0.2s;
+    text-align: center;
+  }
+
+  .price-btn:hover { background: var(--blue-l); transform: translateY(-1px); }
+
+  .price-btn--gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold-l));
+    color: var(--navy-d);
+  }
+
+  .price-btn--gold:hover { opacity: 0.9; background: linear-gradient(135deg, var(--gold), var(--gold-l)); }
+
+  /* ── 1:1 STUDY SECTION ── */
+  .study-section {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 5rem 3rem;
+    background: rgba(77,184,232,0.03);
+  }
+
+  .study-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .study-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+
+  .study-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .study-tag {
+    padding: 0.3rem 0.85rem;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--gold-l);
+    background: rgba(201,168,76,0.07);
+  }
+
+  .study-price-card {
+    background: rgba(26,34,53,0.85);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+  }
+
+  .study-price-icon { font-size: 3rem; display: block; margin-bottom: 1rem; }
+
+  .study-price-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .study-price-amount {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--gold-l);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .study-price-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .study-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin-bottom: 1.5rem;
+  }
+
+  .study-feature {
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 0.4rem 0;
+    text-align: left;
+  }
+
+  @media (max-width: 860px) {
+    .pricing-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .pricing-section { padding: 4rem 1rem; }
+    .study-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .study-section { padding: 4rem 1.5rem; }
+    .study-left .section-title { text-align: center !important; }
+    .study-examples { justify-content: center; }
+    .study-left .price-btn { display: block !important; text-align: center; }
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+  }
+
+  .modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -48%);
+    z-index: 201;
+    width: min(560px, 92vw);
+    max-height: 88vh;
+    overflow-y: auto;
+    background: rgba(17,24,39,0.97);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .modal.open, .modal-overlay.open {
+    display: block;
+  }
+
+  .modal.open {
+    animation: modalIn 0.25s ease both;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: translate(-50%, -44%); }
+    to   { opacity: 1; transform: translate(-50%, -50%); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    background: rgba(77,184,232,0.1);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .modal-close:hover { background: rgba(77,184,232,0.2); color: var(--white); }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 1.75rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(17,24,39,0.7);
+  }
+
+  .footer-brand {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .footer-brand span { color: var(--blue); }
+
+  footer p {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(24px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    nav { padding: 0 1.25rem; }
+
+    .nav-desktop-links { display: none !important; }
+    .nav-hamburger { display: flex; }
+
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 2.5rem 1.25rem;
+      gap: 2.5rem;
+    }
+
+    .why-grid { grid-template-columns: 1fr; }
+    .why-section { padding: 3rem 1.25rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem 1.25rem; }
+    .form-row { grid-template-columns: 1fr; }
+
+    .pricing-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .pricing-section { padding: 3rem 1.25rem; }
+  }
+
+  @media (max-width: 480px) {
+    .hero { padding: 2rem 1rem; }
+    .why-section, .pricing-section { padding: 2.5rem 1rem; }
+    .study-section { padding: 2.5rem 1rem; }
+    .hero-logo-wrap img, .photo-placeholder { width: 160px; height: 160px; }
+    .modal { padding: 1.75rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav style="position:relative;">
+  <a class="nav-brand" href="#">
+    <div class="nav-logo-circle">🧠</div>
+    <span class="nav-title">IQ<span>VOYAGE</span></span>
+  </a>
+  <div class="nav-desktop-links" style="display:flex; align-items:center; gap:0.75rem;">
+    <a href="#pricing" class="nav-btn-outline">1:1 Mentorship →</a>
+    <a href="#study-session" class="nav-cta">Study Session →</a>
+  </div>
+  <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-mobile-menu" id="mobileMenu">
+    <a href="#pricing" class="nav-btn-outline" onclick="closeMobileMenu()">1:1 Mentorship →</a>
+    <a href="#study-session" class="nav-cta" onclick="closeMobileMenu()">Study Session →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+
+  <!-- LEFT -->
+  <div class="hero-left">
+    <div class="hero-headline">
+      <div class="hero-headline-main">Let's take your preparation forward</div>
+      <div class="hero-headline-sub">Learn once, Apply forever</div>
+    </div>
+
+    <div class="hero-logo-wrap">
+      <div class="photo-placeholder" id="photoArea" onclick="document.getElementById('photoInput').click()" title="Click to upload your photo">
+        <span class="icon">📸</span>
+        <span>Upload Photo</span>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(event)">
+    </div>
+
+    <div class="mentor-name">Divy Kant Sharma</div>
+    <div class="mentor-role">CAT & OMETs Mentor | Quantitative Aptitude Expert</div>
+
+    <h1 class="tagline">
+      Your Journey<br>
+      to <span class="gold">CAT Success</span>
+    </h1>
+    <p class="tagline-sub">
+      A place where you get expert guidance for CAT, OMETs, and Quantitative Aptitude - personalised mentorship that moves you forward.
+    </p>
+    <div class="pills">
+      <span class="pill">CAT Prep</span>
+      <span class="pill">OMETs Guidance</span>
+      <span class="pill">1:1 Mentorship</span>
+      <span class="pill">Quantitative Aptitude</span>
+    </div>
+
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeBookingModal()"></div>
+<div class="modal" id="bookingModal">
+  <button class="modal-close" onclick="closeBookingModal()">✕</button>
+  <div class="form-card" style="box-shadow:none; border:none; padding:0; background:transparent;">
+    <div class="form-header">
+      <h2>📅 Book Your Mentoring Session</h2>
+      <p>Fill in your details and we'll confirm your slot</p>
+    </div>
+    <div class="form-divider"></div>
+
+    <div id="formBody">
+      <div class="form-group">
+        <label>Your Full Name</label>
+        <input type="text" id="fname" placeholder="e.g. Priya Mehta" required>
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="fphone" placeholder="+91 98765 43210">
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="femail" placeholder="your@email.com">
+      </div>
+
+      <div class="form-group">
+        <label>What do you need help with?</label>
+        <select id="ftopic">
+          <option value="" disabled selected>Select a topic</option>
+          <option>CAT Quantitative Aptitude</option>
+          <option>OMETs Preparation</option>
+          <option>Data Interpretation & LR</option>
+          <option>Verbal Ability</option>
+          <option>Full CAT Strategy Session</option>
+          <option>Mock Test Review</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date" id="fdate">
+        </div>
+        <div class="form-group">
+          <label>Preferred Time</label>
+          <select id="ftime">
+            <option value="" disabled selected>Select time</option>
+            <option>8:00 AM</option>
+            <option>9:00 AM</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>12:00 PM</option>
+            <option>2:00 PM</option>
+            <option>3:00 PM</option>
+            <option>4:00 PM</option>
+            <option>5:00 PM</option>
+            <option>6:00 PM</option>
+            <option>7:00 PM</option>
+            <option>8:00 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Anything else? (optional)</label>
+        <textarea id="fnote" placeholder="Tell us your current level, target score, or any questions..."></textarea>
+      </div>
+
+      <button class="btn-submit" onclick="submitForm()">
+        🚀 Book My Session
+      </button>
+      <p class="form-note">Free first session · No credit card required</p>
+    </div>
+
+    <div class="success-msg" id="successMsg">
+      <div class="check">✓</div>
+      <h3>Session Booked!</h3>
+      <p id="successDetail">We'll confirm your slot shortly. Get ready to ace!</p>
+    </div>
+  </div>
+</div>
+
+<!-- WHY SECTION -->
+<div class="why-section">
+  <div class="section-eyebrow">Why IQ Voyage</div>
+  <h2 class="section-title">Guidance Built for CAT Aspirants</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-icon">🎯</span>
+      <h3>Focused Mentorship</h3>
+      <p>Personalised 1-on-1 sessions tailored to your strengths, weaknesses, and target score.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">📐</span>
+      <h3>Quant Mastery</h3>
+      <p>Deep expertise in Quantitative Aptitude - from basics to advanced problem-solving for CAT & OMETs.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🗺️</span>
+      <h3>Your Roadmap</h3>
+      <p>A structured study plan with milestones, mock reviews, and strategy sessions to keep you on track.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING SECTION -->
+<div class="pricing-section" id="pricing">
+  <div class="section-eyebrow">Simple & Transparent</div>
+  <h2 class="section-title">Mentorship Plans</h2>
+  <div class="pricing-grid">
+ 
+    <div class="price-card">
+      <div class="price-badge">Starter</div>
+      <div class="price-icon">🌱</div>
+      <div class="price-amount">₹300</div>
+      <div class="price-sessions">2 Sessions</div>
+      <div class="price-per">₹150 per session</div>
+      <ul class="price-features">
+        <li>✦ 1-on-1 mentorship</li>
+        <li>✦ CAT / OMETs focused</li>
+        <li>✦ Quant & strategy guidance</li>
+        <li>✦ Flexible scheduling</li>
+      </ul>
+      <a class="price-btn" href="#book">Get Started →</a>
+    </div>
+ 
+    <div class="price-card price-card--popular">
+      <div class="popular-tag">⭐ Best Value</div>
+      <div class="price-badge price-badge--gold">Growth</div>
+      <div class="price-icon">🚀</div>
+      <div class="price-amount gold">₹500</div>
+      <div class="price-sessions">5 Sessions</div>
+      <div class="price-per">₹100 per session</div>
+      <ul class="price-features">
+        <li>✦ 1-on-1 mentorship</li>
+        <li>✦ CAT / OMETs focused</li>
+        <li>✦ Mock test reviews</li>
+        <li>✦ Personalised study plan</li>
+        <li>✦ Priority slot booking</li>
+      </ul>
+      <a class="price-btn price-btn--gold" href="#book">Get Started →</a>
+    </div>
+ 
+  </div>
+</div>
+
+<!-- 1:1 STUDY SESSION SECTION -->
+<div class="study-section" id="study-session">
+  <div class="study-inner">
+    <div class="study-left">
+      <div class="section-eyebrow">Learn Any Topic</div>
+      <h2 class="section-title" style="text-align:left; margin-bottom:1rem;">1:1 Study Sessions</h2>
+      <p class="study-desc">
+        Got a topic you're stuck on? Name it — and I will teach it to you in a focused, personalised class designed around your pace and understanding.
+      </p>
+      <div class="study-examples">
+        <span class="study-tag">Arithmetic</span>
+        <span class="study-tag">Algebra</span>
+        <span class="study-tag">Number System</span>
+        <span class="study-tag">Geometry</span>
+        <span class="study-tag">Modern Maths</span>
+      </div>
+      <a class="price-btn" href="#" onclick="openBookingModal(); return false;" style="display:inline-flex; margin-top:2rem;">Book a Class →</a>
+    </div>
+    <div class="study-right">
+      <div class="study-price-card">
+        <div class="study-price-icon">📚</div>
+        <div class="study-price-label">Per Class</div>
+        <div class="study-price-amount">₹200</div>
+        <div class="study-price-sub">1 topic · 1 session · 100% personalised</div>
+        <div class="study-divider"></div>
+        <div class="study-feature">🎯 You pick the topic</div>
+        <div class="study-feature">🧑‍🏫 Live teaching, not recordings</div>
+        <div class="study-feature">💬 Ask questions freely</div>
+        <div class="study-feature">📝 Notes & tips shared after class</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">IQ<span>VOYAGE</span> · Intelligence</div>
+  <p>© 2026 IQ Voyage · All rights reserved</p>
+</footer>
+
+<script>
+  // Set min date to today
+  const dateInput = document.getElementById('fdate');
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.setAttribute('min', today);
+
+  // Modal open/close
+  function openBookingModal() {
+    document.getElementById('bookingModal').classList.add('open');
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeBookingModal() {
+    document.getElementById('bookingModal').classList.remove('open');
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBookingModal(); });
+
+  // Mobile menu
+  function toggleMobileMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  function closeMobileMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Photo preview
+  function previewPhoto(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const area = document.getElementById('photoArea');
+      area.innerHTML = `<img src="${ev.target.result}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" alt="Divy Kant Sharma">`;
+      area.style.cursor = 'default';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Form submit
+  function submitForm() {
+    const name  = document.getElementById('fname').value.trim();
+    const date  = document.getElementById('fdate').value;
+    const time  = document.getElementById('ftime').value;
+
+    if (!name) { alert('Please enter your name.'); return; }
+    if (!date) { alert('Please select a date.'); return; }
+    if (!time) { alert('Please select a time.'); return; }
+
+    document.getElementById('formBody').style.display = 'none';
+    const msg = document.getElementById('successMsg');
+    msg.style.display = 'block';
+
+    const dateStr = new Date(date).toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'long' });
+    document.getElementById('successDetail').textContent =
+      `Hi ${name}! Your session on ${dateStr} at ${time} has been requested. Divy Kant will confirm shortly.`;
+  }
+</script>
+
+</body>
+</html>
